@@ -21,21 +21,21 @@ Una venta guarda su encabezado, sus productos, el descuento de existencias y su 
 ProyectoAdminBaseDatos2/
 ├── README.md
 ├── 02_Crear_VentasInventario.sql
-├── fase2/
+├── aplicacion/
 │   ├── main.py
 │   ├── servicios.py
 │   ├── conexion.py
 │   ├── config.example.ini
 │   ├── requirements.txt
 │   └── README.md
-└── fase3/
+└── pruebas/
     ├── ejecutar_pruebas.py
     ├── respaldo_restauracion.py
     ├── verificacion.sql
     └── README.md
 ```
 
-`config.ini` se crea localmente dentro de `fase2`. Las carpetas `recuperacion_FECHA_HORA` se generan al ejecutar la prueba de recuperación.
+`config.ini` se crea localmente dentro de `aplicacion`. Las carpetas `recuperacion_FECHA_HORA` se generan al ejecutar la prueba de recuperación.
 
 ## 1. Abrir el proyecto y preparar Python
 
@@ -46,7 +46,7 @@ Compruebe Python y cree un entorno virtual.
 ```powershell
 python --version
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r .\fase2\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r .\aplicacion\requirements.txt
 ```
 
 Los comandos utilizan directamente el Python del entorno virtual, por lo que puede continuar sin activarlo. Si Windows reconoce Python mediante `py`, utilice `py -3 -m venv .venv` para crear el entorno.
@@ -81,10 +81,10 @@ El script está pensado para la creación inicial. Si las tablas ya existen, uti
 La primera vez, copie la plantilla.
 
 ```powershell
-Copy-Item .\fase2\config.example.ini .\fase2\config.ini
+Copy-Item .\aplicacion\config.example.ini .\aplicacion\config.ini
 ```
 
-Abra `fase2/config.ini` y ajuste los valores a su equipo.
+Abra `aplicacion/config.ini` y ajuste los valores a su equipo.
 
 ```ini
 [sqlserver]
@@ -115,7 +115,7 @@ Remove-Item Env:VENTAS_CONFIG -ErrorAction SilentlyContinue
 ## 4. Ejecutar la aplicación
 
 ```powershell
-.\.venv\Scripts\python.exe .\fase2\main.py
+.\.venv\Scripts\python.exe .\aplicacion\main.py
 ```
 
 | Opción | Acción |
@@ -146,7 +146,7 @@ El total del carrito es estimado. Al guardar, SQL Server vuelve a comprobar disp
 Para la primera ejecución sobre una base vacía, use lo siguiente.
 
 ```powershell
-.\.venv\Scripts\python.exe .\fase3\ejecutar_pruebas.py --cargar
+.\.venv\Scripts\python.exe .\pruebas\ejecutar_pruebas.py --cargar
 ```
 
 La carga agrega 20 clientes, 30 productos y 50 ventas, con al menos 10 ventas de varios productos. Después, las pruebas agregan 1 cliente, 4 productos y 2 ventas confirmadas. Si parte de una base vacía y todo termina correctamente, obtiene **21 clientes, 34 productos, 52 ventas y 11 ventas con varios productos**.
@@ -154,7 +154,7 @@ La carga agrega 20 clientes, 30 productos y 50 ventas, con al menos 10 ventas de
 Para repetir solamente las pruebas, ejecute lo siguiente.
 
 ```powershell
-.\.venv\Scripts\python.exe .\fase3\ejecutar_pruebas.py
+.\.venv\Scripts\python.exe .\pruebas\ejecutar_pruebas.py
 ```
 
 Cada ejecución crea datos nuevos con fecha y hora en sus nombres. Las ventas correctas quedan guardadas. Repita `--cargar` cuando quiera agregar otra carga completa de datos.
@@ -176,14 +176,14 @@ Los identificadores pueden tener saltos, porque SQL Server conserva el avance de
 
 Al terminar cada prueba, Python espera Enter. Use esa pausa para capturar la terminal con **Windows + Shift + S** y ejecutar las consultas correspondientes en SSMS.
 
-`fase3/verificacion.sql` contiene consultas generales de las tablas y consultas específicas de una ejecución anterior. Estas últimas utilizan cliente 21, productos 31 a 34 y venta 51. Compare esos números con los que muestra su terminal y ajuste los filtros si son diferentes.
+`pruebas/verificacion.sql` contiene consultas generales de las tablas y consultas específicas de una ejecución anterior. Estas últimas utilizan cliente 21, productos 31 a 34 y venta 51. Compare esos números con los que muestra su terminal y ajuste los filtros si son diferentes.
 
 Para demostrar un ROLLBACK, capture los conteos y existencias antes y después del intento fallido. El estado final por sí solo no conserva la fotografía del estado inicial.
 
 Puede guardar la salida textual sin pausas. Cambie el nombre del archivo para cada ejecución que quiera conservar.
 
 ```powershell
-.\.venv\Scripts\python.exe .\fase3\ejecutar_pruebas.py --sin-pausas 2>&1 | Tee-Object .\fase3\ejecucion_nueva.txt
+.\.venv\Scripts\python.exe .\pruebas\ejecutar_pruebas.py --sin-pausas 2>&1 | Tee-Object .\pruebas\ejecucion_nueva.txt
 ```
 
 Para incluir también la carga, agregue `--cargar` al mismo comando. El PDF de evidencias se prepara con las capturas y resultados de la ejecución realizada.
@@ -193,7 +193,7 @@ Para incluir también la carga, agregue `--cargar` al mismo comando. El PDF de e
 Con al menos una venta registrada, ejecute lo siguiente.
 
 ```powershell
-.\.venv\Scripts\python.exe .\fase3\respaldo_restauracion.py
+.\.venv\Scripts\python.exe .\pruebas\respaldo_restauracion.py
 ```
 
 El script realiza estas operaciones en orden.
@@ -208,10 +208,10 @@ El script realiza estas operaciones en orden.
 Para elegir una venta concreta, indique su ID. El número 51 del ejemplo debe existir en la base seleccionada.
 
 ```powershell
-.\.venv\Scripts\python.exe .\fase3\respaldo_restauracion.py --venta 51
+.\.venv\Scripts\python.exe .\pruebas\respaldo_restauracion.py --venta 51
 ```
 
-También admite `--sin-pausas`. Cada ejecución deja una nueva base restaurada y una carpeta `fase3/recuperacion_FECHA_HORA`.
+También admite `--sin-pausas`. Cada ejecución deja una nueva base restaurada y una carpeta `pruebas/recuperacion_FECHA_HORA`.
 
 | Archivo generado | Uso |
 |---|---|
@@ -226,26 +226,26 @@ SQL Server escribe el respaldo en su carpeta predeterminada, usando los permisos
 En el comando siguiente, reemplace `recuperacion_FECHA_HORA` por la carpeta exacta que mostró el script.
 
 ```powershell
-$env:VENTAS_CONFIG = (Resolve-Path .\fase3\recuperacion_FECHA_HORA\config.restaurada.ini).Path
-.\.venv\Scripts\python.exe .\fase2\main.py
+$env:VENTAS_CONFIG = (Resolve-Path .\pruebas\recuperacion_FECHA_HORA\config.restaurada.ini).Path
+.\.venv\Scripts\python.exe .\aplicacion\main.py
 ```
 
 Seleccione la opción 4 y consulte una venta incluida en el respaldo. Para volver a la base principal, quite la variable y abra de nuevo la aplicación.
 
 ```powershell
 Remove-Item Env:VENTAS_CONFIG -ErrorAction SilentlyContinue
-.\.venv\Scripts\python.exe .\fase2\main.py
+.\.venv\Scripts\python.exe .\aplicacion\main.py
 ```
 
 ## Cómo está organizado el código
 
 | Archivo | Responsabilidad |
 |---|---|
-| `fase2/main.py` | Menú, captura de datos, tablas y carrito. |
-| `fase2/servicios.py` | Registro y consulta de datos y proceso de venta reutilizable. |
-| `fase2/conexion.py` | Lectura de configuración, conexión, COMMIT, ROLLBACK y cierre. |
-| `fase3/ejecutar_pruebas.py` | Carga opcional y seis pruebas con comprobaciones SQL. |
-| `fase3/respaldo_restauracion.py` | Séptima prueba y generación de archivos de recuperación. |
+| `aplicacion/main.py` | Menú, captura de datos, tablas y carrito. |
+| `aplicacion/servicios.py` | Registro y consulta de datos y proceso de venta reutilizable. |
+| `aplicacion/conexion.py` | Lectura de configuración, conexión, COMMIT, ROLLBACK y cierre. |
+| `pruebas/ejecutar_pruebas.py` | Carga opcional y seis pruebas con comprobaciones SQL. |
+| `pruebas/respaldo_restauracion.py` | Séptima prueba y generación de archivos de recuperación. |
 
 `servicios.registrar_venta` valida las cantidades, comprueba clientes y productos activos, crea el encabezado, descuenta existencias, guarda detalles y total y registra el evento. La actualización de inventario exige existencias suficientes. Los productos se procesan por ID y se protegen dentro de la transacción. Todas las operaciones se confirman juntas.
 
@@ -253,7 +253,7 @@ Los importes utilizan DECIMAL en SQL y Decimal en Python. Los datos de las consu
 
 ## Archivos que se excluyen de Git
 
-Cree un `.gitignore` en la raíz del repositorio con este contenido. El `.gitignore` de `fase2` solo cubre esa carpeta y sus descendientes.
+Cree un `.gitignore` en la raíz del repositorio con este contenido. El `.gitignore` de `aplicacion` solo cubre esa carpeta y sus descendientes.
 
 ```gitignore
 __pycache__/
@@ -275,7 +275,7 @@ Comparta el código, las consultas SQL, las instrucciones, `requirements.txt` y 
 | No aparece un controlador ODBC | Instale el controlador de Windows y revise su nombre en config.ini. |
 | No se puede conectar al servidor | Compruebe la instancia, que SQL Server esté iniciado y la autenticación utilizada en SSMS. |
 | Error de certificado | Revise el certificado de la instancia y el valor trust_server_certificate para el entorno de laboratorio. |
-| No se encuentra config.ini | Copie config.example.ini dentro de fase2 y complete sus valores. |
+| No se encuentra config.ini | Copie config.example.ini dentro de aplicacion y complete sus valores. |
 | Se consulta otra base | Revise VENTAS_CONFIG y el campo database del archivo seleccionado. |
 | El DDL indica que las tablas existen | La creación inicial ya se ejecutó. Utilice esa base o prepare una base vacía para una nueva instalación. |
 | Error al respaldar o restaurar | Revise permisos de SQL Server y acceso del servicio a las rutas utilizadas. |

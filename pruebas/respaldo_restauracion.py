@@ -14,7 +14,7 @@ import shutil
 import sys
 
 BASE = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE.parent / "fase2"))
+sys.path.insert(0, str(BASE.parent / "aplicacion"))
 import conexion
 import servicios
 from ejecutar_pruebas import comprobar, pausa, mostrar_filas
@@ -99,7 +99,7 @@ def ejecutar(venta=None, sin_pausas=False):
 
     # Reutilizamos la configuración de conexión y cambiamos solamente la base destino.
     anterior = os.environ.get("VENTAS_CONFIG")
-    ruta_config = anterior or BASE.parent / "fase2" / "config.ini"
+    ruta_config = anterior or BASE.parent / "aplicacion" / "config.ini"
     config = ConfigParser(interpolation=None)
     config.read(ruta_config, encoding="utf-8-sig")
     config["sqlserver"]["database"] = destino

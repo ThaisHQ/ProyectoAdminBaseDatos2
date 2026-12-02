@@ -4,7 +4,7 @@ Los scripts se simplificaron para la demostración y defensa del proyecto. Cada 
 
 ## Ejecutar las seis primeras pruebas
 
-Desde la carpeta fase3, usando el Python que tiene instaladas las dependencias de fase2, ejecute lo siguiente.
+Desde la carpeta pruebas, usando el Python que tiene instaladas las dependencias de aplicacion, ejecute lo siguiente.
 
 ```powershell
 python ejecutar_pruebas.py
@@ -12,7 +12,7 @@ python ejecutar_pruebas.py
 
 El recorrido es venta correcta, existencia insuficiente, falla parcial, datos inválidos, concurrencia y consulta completa. Al terminar cada prueba, capture la terminal con Windows + Shift + S y presione Enter para continuar. La salida permanece en el historial de la terminal.
 
-Cada ejecución agrega **1 cliente, 4 productos y 2 ventas confirmadas**. Los datos nuevos incluyen fecha y hora en el nombre y empiezan con las existencias necesarias para las pruebas. Se utiliza la base de `fase2/config.ini` o la indicada por `VENTAS_CONFIG`. La terminal muestra el servidor y la base al comenzar. Las ventas confirmadas quedan guardadas y los intentos fallidos pueden consumir valores IDENTITY.
+Cada ejecución agrega **1 cliente, 4 productos y 2 ventas confirmadas**. Los datos nuevos incluyen fecha y hora en el nombre y empiezan con las existencias necesarias para las pruebas. Se utiliza la base de `aplicacion/config.ini` o la indicada por `VENTAS_CONFIG`. La terminal muestra el servidor y la base al comenzar. Las ventas confirmadas quedan guardadas y los intentos fallidos pueden consumir valores IDENTITY.
 
 Si también necesita cargar los mínimos del proyecto, use lo siguiente. Esta opción agrega otros 20 clientes, 30 productos y 50 ventas, incluyendo 10 con varios productos.
 
@@ -46,7 +46,7 @@ Para abrir el menú sobre esa copia, seleccione su archivo de configuración.
 
 ```powershell
 $env:VENTAS_CONFIG = (Resolve-Path recuperacion_FECHA_HORA/config.restaurada.ini).Path
-python ../fase2/main.py
+python ../aplicacion/main.py
 Remove-Item Env:VENTAS_CONFIG
 ```
 
