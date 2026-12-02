@@ -174,7 +174,7 @@ Los identificadores pueden tener saltos, porque SQL Server conserva el avance de
 
 ## 6. Tomar evidencias y verificar en SSMS
 
-Al terminar cada prueba, Python espera Enter. Use esa pausa para capturar la terminal con **Windows + Shift + S** y ejecutar las consultas correspondientes en SSMS.
+Al terminar cada prueba, Python espera Enter.
 
 `pruebas/verificacion.sql` contiene consultas generales de las tablas y consultas específicas de una ejecución anterior. Estas últimas utilizan cliente 21, productos 31 a 34 y venta 51. Compare esos números con los que muestra su terminal y ajuste los filtros si son diferentes.
 
@@ -250,22 +250,6 @@ Remove-Item Env:VENTAS_CONFIG -ErrorAction SilentlyContinue
 `servicios.registrar_venta` valida las cantidades, comprueba clientes y productos activos, crea el encabezado, descuenta existencias, guarda detalles y total y registra el evento. La actualización de inventario exige existencias suficientes. Los productos se procesan por ID y se protegen dentro de la transacción. Todas las operaciones se confirman juntas.
 
 Los importes utilizan DECIMAL en SQL y Decimal en Python. Los datos de las consultas se envían mediante parámetros. Las claves foráneas vinculan las tablas y conservan la integridad de las referencias. Los clientes y productos retirados de uso se pueden marcar con `Activo = 0`; el menú actual ofrece registro y consulta.
-
-## Archivos que se excluyen de Git
-
-Cree un `.gitignore` en la raíz del repositorio con este contenido. El `.gitignore` de `aplicacion` solo cubre esa carpeta y sus descendientes.
-
-```gitignore
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-config.ini
-config.restaurada.ini
-*.bak
-```
-
-Comparta el código, las consultas SQL, las instrucciones, `requirements.txt` y la plantilla de configuración sin credenciales. El respaldo se puede entregar por separado como parte del proyecto. Revise las evidencias que decida publicar para que correspondan a la ejecución documentada.
 
 ## Problemas frecuentes
 
